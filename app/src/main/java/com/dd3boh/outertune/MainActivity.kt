@@ -8,6 +8,11 @@
  */
 
 package com.dd3boh.outertune
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
 
 import com.dd3boh.outertune.utils.AppLanguage
 import com.dd3boh.outertune.utils.ArtistCreditRepair
@@ -986,6 +991,51 @@ class MainActivity : ComponentActivity() {
                 defaultValue = Screens.Home.route
             )
 
+                val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+                var showModDialog by androidx.compose.runtime.saveable.rememberSaveable {
+                    androidx.compose.runtime.mutableStateOf(true)
+                }
+
+                if (showModDialog) {
+                    androidx.compose.material3.AlertDialog(
+                        onDismissRequest = { showModDialog = false },
+                        shape = RoundedCornerShape(24.dp),
+                        title = {
+                            androidx.compose.material3.Text(
+                                text = "Mod By: Mesh Raj",
+                                style = androidx.compose.material3.MaterialTheme.typography.headlineSmall,
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+                            )
+                        },
+                        text = {
+                            Column(
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                androidx.compose.material3.FilledTonalButton(
+                                    onClick = { uriHandler.openUri("https://www.facebook.com/mesh.raj.2025") },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(14.dp)
+                                ) {
+                                    androidx.compose.material3.Text("Facebook")
+                                }
+                                androidx.compose.material3.FilledTonalButton(
+                                    onClick = { uriHandler.openUri("https://www.tiktok.com/@meshraj57") },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(14.dp)
+                                ) {
+                                    androidx.compose.material3.Text("TikTok")
+                                }
+                            }
+                        },
+                        confirmButton = {
+                            androidx.compose.material3.TextButton(
+                                onClick = { showModDialog = false }
+                            ) {
+                                androidx.compose.material3.Text("OK")
+                            }
+                        }
+                    )
+                }
 
 
 

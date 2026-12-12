@@ -11,7 +11,7 @@ package com.dd3boh.outertune
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.shape.RoundedCornerShape
+
 import androidx.compose.ui.unit.dp
 
 import com.dd3boh.outertune.utils.AppLanguage
